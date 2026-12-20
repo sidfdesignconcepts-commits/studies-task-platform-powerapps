@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studies Platform — Power Apps component kit</title>
+<link rel="stylesheet" href="css/fluent.css">
+<style>
+  body{background:var(--bg3)}
+  .kit-top{position:sticky;top:0;z-index:50;height:52px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--brand-header);color:#fff}
+  .kit-top img{height:26px;filter:brightness(0) invert(1)}
+  .kit-top .t{font-weight:600;font-size:16px}
+  .kit-top .s{font-size:12px;opacity:.8}
+  .kit-top .sp{flex:1}
+  .kit-top .pa-btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+  .kit-top .pa-btn:hover{background:rgba(255,255,255,.2)}
+  .kit{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:calc(100vh - 52px)}
+  .toc{position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;padding:16px 8px 24px;border-inline-end:1px solid var(--st2);background:var(--bg2)}
+  .toc h4{margin:14px 10px 4px;font-size:12px;color:var(--fg3);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .toc a{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:var(--r-m);color:var(--fg1);text-decoration:none;font-size:13px}
+  .toc a:hover{background:var(--bg4)}
+  .toc a.on{background:var(--bg1);box-shadow:var(--sh2);font-weight:600}
+  .toc a .pa-badge{margin-inline-start:auto}
+  .cont{padding:24px 28px 80px;display:flex;flex-direction:column;gap:28px;min-width:0;max-width:1320px}
+  .hero{background:var(--bg1);border-radius:var(--r-xl);box-shadow:var(--sh4);padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+  .hero h1{margin:0 0 6px;font-size:24px;line-height:32px}
+  .hero p{margin:0;color:var(--fg2);max-width:760px}
+  .hero .nums{display:flex;gap:10px}
+  .hero .num{background:var(--bg2);border-radius:var(--r-l);padding:10px 14px;min-width:96px}
+  .hero .num b{display:block;font-size:24px;line-height:32px}
+  .hero .num span{font-size:12px;color:var(--fg3)}
+  .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .rule{background:var(--bg1);border-radius:var(--r-xl);box-shadow:var(--sh2);padding:12px 14px;display:flex;gap:10px}
+  .rule .ic{color:var(--brand-fg);margin-top:2px}
+  .rule b{display:block}
+  .rule span{font-size:13px;color:var(--fg2)}
+  .sec-h{display:flex;align-items:baseline;gap:10px;margin:6px 0 -12px;padding-top:4px}
+  .sec-h h2{margin:0;font-size:20px;line-height:28px}
+  .sec-h span{color:var(--fg3);font-size:13px}
+  .cmp{background:var(--bg1);border-radius:var(--r-xl);box-shadow:var(--sh4);overflow:visible;scroll-margin-top:68px}
+  .cmp-h{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border-bottom:1px solid var(--st2);flex-wrap:wrap}
+  .cmp-h .nm{font-size:16px;font-weight:600;line-height:22px}
+  .cmp-h .bd{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .cmp-h .sp{flex:1}
+  .cmp-h .uses{flex-basis:100%;font-size:12px;color:var(--fg2);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .cmp-h .uses .pa-badge{font-weight:400}
+  .cmp-h .alt{flex-basis:100%;font-size:12px}
+  .cmp-d{padding:18px;background:var(--bg3);border-radius:0 0 var(--r-xl) var(--r-xl);display:flex;flex-direction:column;gap:14px;min-width:0}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .lbl{font-size:12px;color:var(--fg3);min-width:110px}
+  .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .frame{border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh16);border:1px solid var(--st2);background:var(--bg3);position:relative}
+  .sw{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--fg2)}
+  .sw i{display:block;height:40px;border-radius:var(--r-l);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .note{font-size:12px;color:var(--fg3)}
+  .tbl-plain{width:100%;border-collapse:collapse;font-size:13px;background:var(--bg1);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh4)}
+  .tbl-plain th,.tbl-plain td{padding:8px 12px;border-bottom:1px solid var(--st3);text-align:start;vertical-align:top}
+  .tbl-plain th{background:var(--bg2);font-weight:600}
+  .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+  .icons div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;background:var(--bg1);border-radius:var(--r-m);font-size:10px;color:var(--fg3);text-align:center;word-break:break-all}
+  @media (max-width:1100px){.kit{grid-template-columns:1fr}.toc{display:none}.rules,.g3,.g4{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="kit-top">
+  <img id="kitLogo" alt="SIDF">
+  <div><div class="t">Studies Platform — Power Apps component kit</div><div class="s">Only the standard components listed in Studies_Platform_Features_PowerApps.xlsx</div></div>
+  <span class="sp"></span>
+  <button class="pa-btn sm" id="dirBtn">عربي · RTL</button>
+</header>
+<div class="kit">
+  <nav class="toc" id="toc" aria-label="Components"></nav>
+  <main class="cont" id="cont"></main>
+</div>
+<script src="js/logo.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/pa.js"></script>
+<script src="js/kit-page.js"></script>
+</body>
+</html>
